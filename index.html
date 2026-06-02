@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="I'm sorry! Will you forgive me?">
+  <title>I'm Sorry 🥺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 25%, #f0e6ff 50%, #e8f4fd 75%, #fdf2f8 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: fixed;
+      font-size: 1.5rem;
+      opacity: 0.15;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.15;
+      }
+      90% {
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 28px;
+      padding: 48px 40px 40px;
+      box-shadow:
+        0 8px 32px rgba(219, 112, 147, 0.15),
+        0 2px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 16px 48px rgba(219, 112, 147, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .cat-image-wrapper {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 28px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.5);
+      position: relative;
+    }
+
+    .cat-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+    }
+
+    .cat-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .cat-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .question {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 2rem;
+      color: #4a3347;
+      margin-bottom: 32px;
+      line-height: 1.3;
+      letter-spacing: 0.5px;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 60px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 12px 36px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-yes:active {
+      transform: scale(1.02);
+    }
+
+    .btn-no {
+      background: white;
+      color: #888;
+      border: 2px solid #e0dce4;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      position: relative;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .btn-no:hover {
+      border-color: #d0ccd4;
+    }
+
+    .btn-no.dodging {
+      transition: none !important;
+    }
+
+    /* Success overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .overlay .emoji {
+      font-size: 5rem;
+      margin-bottom: 24px;
+      animation: bounceIn 0.6s ease;
+    }
+
+    .overlay .message {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 2.5rem;
+      color: #4a3347;
+      animation: bounceIn 0.6s ease 0.2s both;
+    }
+
+    .overlay .sub-message {
+      font-size: 1.1rem;
+      color: #8a7a87;
+      margin-top: 12px;
+      animation: bounceIn 0.6s ease 0.4s both;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      70% {
+        transform: scale(0.95);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      z-index: 101;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkle animation on the card */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, rgba(255, 200, 221, 0.8), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Matrix rain effect */
+    .matrix-container {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .matrix-rain {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.6;
+      animation: matrixFall linear forwards;
+      color: #db7093;
+      text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+    }
+
+    @keyframes matrixFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .matrix-text {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+      font-weight: bold;
+      color: #ff1493;
+      text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 0 0 60px #db7093;
+      z-index: 2;
+      opacity: 0;
+      animation: textFadeIn 1s ease forwards;
+      font-family: 'Patrick Hand', cursive;
+      letter-spacing: 3px;
+    }
+
+    @keyframes textFadeIn {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 24px 28px;
+      }
+      .cat-image-wrapper {
+        width: 180px;
+        height: 180px;
+      }
+      .question {
+        font-size: 1.6rem;
+      }
+      .matrix-text {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="matrix-container" id="matrixContainer"></div>
+
+  <div class="card" id="card">
+    <!-- Sparkles -->
+    <div class="sparkle" style="top: 10%; left: 8%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 5%; right: 12%; animation-delay: 0.7s;"></div>
+    <div class="sparkle" style="bottom: 15%; left: 15%; animation-delay: 1.4s;"></div>
+    <div class="sparkle" style="bottom: 8%; right: 8%; animation-delay: 0.3s;"></div>
+
+    <div class="cat-image-wrapper">
+      <img src="cat.png" alt="Sad cute cat asking for forgiveness" id="catImage">
+    </div>
+
+    <h1 class="question">Will you forgive me?</h1>
+
+    <div class="buttons" id="buttonsContainer">
+      <button class="btn btn-no" id="noBtn">No</button>
+      <button class="btn btn-yes" id="yesBtn">Yes</button>
+    </div>
+  </div>
+
+  <!-- Success overlay -->
+  <div class="overlay" id="overlay">
+    <div class="cat-image-wrapper" style="margin-bottom: 20px; width: 160px; height: 160px;">
+      <img src="cat.png" alt="For you" style="border-radius: 16px;">
+    </div>
+    <div style="position: absolute; top: 80px; left: 50%; transform: translateX(-50%); font-size: 1.2rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3); font-weight: bold;">For you</div>
+    <div class="message" style="font-size: 1.8rem; margin-bottom: 20px;">To my maldita ❤️</div>
+    <div class="sub-message" style="font-size: 0.95rem; line-height: 1.6; max-width: 350px; color: #666;">
+      Sorry maldita, kaybaw kong gahi ka sorry, sorry my love kay gi away ka nako pasayloa ko hehe. Bawi ko, i-treat ka nako hihi 😊💕
+    </div>
+  </div>
+
+  <script>
+    // Matrix rain effect with hearts
+    function createMatrixRain() {
+      const container = document.getElementById('matrixContainer');
+      const words = ['SORRY', 'MALDITA', 'NAKO'];
+      let wordIndex = 0;
+      let rainActive = true;
+
+      // Create falling hearts
+      function spawnHeart() {
+        if (!rainActive) return;
+        
+        const heart = document.createElement('div');
+        heart.className = 'matrix-rain';
+        heart.textContent = '💗';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+        container.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+      }
+
+      // Spawn hearts continuously for 8 seconds
+      const heartInterval = setInterval(() => {
+        spawnHeart();
+      }, 100);
+
+      // Display text one word at a time
+      function showNextWord() {
+        if (wordIndex < words.length) {
+          const textDiv = document.createElement('div');
+          textDiv.className = 'matrix-text';
+          textDiv.textContent = words[wordIndex];
+          textDiv.style.animationDelay = (wordIndex * 1.5) + 's';
+          container.appendChild(textDiv);
+
+          setTimeout(() => {
+            textDiv.style.opacity = '0';
+            textDiv.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => textDiv.remove(), 500);
+          }, 2500 + wordIndex * 1500);
+
+          wordIndex++;
+          setTimeout(showNextWord, 1500);
+        } else {
+          rainActive = false;
+          clearInterval(heartInterval);
+          // Remove matrix container after effect finishes
+          setTimeout(() => {
+            container.style.display = 'none';
+          }, 1000);
+        }
+      }
+
+      showNextWord();
+    }
+
+    // Start the matrix rain effect when page loads
+    window.addEventListener('load', () => {
+      createMatrixRain();
+    });
+
+    // Original heart creation
+    function createHearts() {
+      const emojis = ['💗', '💕', '💖', '🩷', '✨', '🌸', '💝'];
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+        heart.style.animationDelay = (Math.random() * 10) + 's';
+        heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+        document.body.appendChild(heart);
+      }
+    }
+    createHearts();
+
+    // Dodging "No" button logic
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const overlay = document.getElementById('overlay');
+    const card = document.getElementById('card');
+
+    let dodgeCount = 0;
+
+    function getRandomPosition() {
+      const cardRect = card.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+      const padding = 20;
+
+      // Keep the button within the card boundaries
+      const maxX = cardRect.width - btnWidth - padding;
+      const maxY = cardRect.height - btnHeight - padding;
+
+      let newX = padding + Math.random() * maxX;
+      let newY = padding + Math.random() * maxY;
+
+      return { x: newX, y: newY };
+    }
+
+    function dodgeButton() {
+      dodgeCount++;
+
+      // Move button to card and make absolute on first dodge
+      if (dodgeCount === 1) {
+        const rect = noBtn.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        // Move to card so absolute positioning is relative to card
+        card.appendChild(noBtn);
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = (rect.left - cardRect.left) + 'px';
+        noBtn.style.top = (rect.top - cardRect.top) + 'px';
+        noBtn.classList.add('dodging');
+      }
+
+      const pos = getRandomPosition();
+      noBtn.style.left = pos.x + 'px';
+      noBtn.style.top = pos.y + 'px';
+
+      // Make button smaller each time it dodges (min 0.6 scale)
+      const scale = Math.max(0.6, 1 - (dodgeCount * 0.05));
+      noBtn.style.transform = `scale(${scale})`;
+
+      // Change button text after several dodges
+      const texts = ['No', 'Nope', 'Nuh-uh', 'Try again!', 'Can\'t catch me!', 'Hehe 😜', 'Nice try!', 'Noooo', 'Stop it! 😂'];
+      if (dodgeCount < texts.length) {
+        noBtn.textContent = texts[dodgeCount];
+      } else {
+        noBtn.textContent = texts[Math.floor(Math.random() * texts.length)];
+      }
+    }
+
+    // Listen for hover AND click on the No button
+    noBtn.addEventListener('mouseenter', dodgeButton);
+    noBtn.addEventListener('click', dodgeButton);
+
+    // Touch support for mobile
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+
+    // Yes button - show celebration
+    yesBtn.addEventListener('click', () => {
+      overlay.classList.add('active');
+      launchConfetti();
+    });
+
+    // Confetti celebration
+    function launchConfetti() {
+      const colors = ['#ff6b9d', '#c44dff', '#667eea', '#f093fb', '#ffd700', '#ff6347', '#00e5ff', '#76ff03'];
+
+      for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = (6 + Math.random() * 8) + 'px';
+          confetti.style.height = (6 + Math.random() * 8) + 'px';
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+          document.body.appendChild(confetti);
+
+          // Remove after animation
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 30);
+      }
+    }
+  </script>
+</body>
+</html>
